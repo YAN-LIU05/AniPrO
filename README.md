@@ -1,6 +1,14 @@
 # AniPrO: Interpretable Anime Image Provenance Detection via Multi-Dimensional Semantic Reasoning
 
 <p align="center">
+  <strong>CGI 2026</strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
+</p>
+
+<p align="center">
   <strong>A diagnostic benchmark and interpretable reasoning framework for distinguishing human-drawn, AI-inpainted, and text-to-image anime images.</strong>
 </p>
 
@@ -76,6 +84,10 @@ Original Real images show substantial variation in resolution and file size. To 
 <p align="center">
   <img src="assets/file_size_before_after.svg" width="92%" alt="Image file size distributions before and after standardization">
 </p>
+
+## License
+
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Five-Dimensional Semantic Annotation
 
