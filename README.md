@@ -1,28 +1,18 @@
 # AniPrO: Interpretable Anime Image Provenance Detection via Multi-Dimensional Semantic Reasoning
 
-<p align="center">
-  <strong>CGI 2026</strong>
-</p>
+<div align="center">
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
-</p>
+[![Paper](https://img.shields.io/badge/Paper-PDF-red.svg)](#citation)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-blue.svg)](https://huggingface.co/datasets/YAN-LIU05/AniPro)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-<p align="center">
-  <strong>A diagnostic benchmark and interpretable reasoning framework for distinguishing human-drawn, AI-inpainted, and text-to-image anime images.</strong>
-</p>
+<p><strong>A diagnostic benchmark and interpretable reasoning framework for distinguishing human-drawn, AI-inpainted, and text-to-image anime images.</strong></p>
+<p><strong>CGI 2026</strong></p>
+<p>Yan Liu, Baoxiang Huang, Zi'an Wang, Wenbo Xie</p>
+<p>Tongji University</p>
+<p>English | <a href="README-ch.md">简体中文</a></p>
 
-<p align="center">
-  Yan Liu · Baoxiang Huang · Zi'an Wang · Wenbo Xie
-</p>
-
-<p align="center">
-  Tongji University
-</p>
-
-<p align="center">
-  English | <a href="README-ch.md">简体中文</a>
-</p>
+</div>
 
 ## Overview
 
@@ -30,21 +20,27 @@ Generative models can now create visually convincing anime-style illustrations a
 
 **AniPrO** approaches anime image provenance detection as an interpretable reasoning problem. Instead of asking a model to directly guess whether an image is AI-generated, AniPrO decomposes visual quality into five anime-oriented semantic dimensions. Each dimension produces a concise description and a naturalness score. These structured observations are then evaluated through two complementary tracks:
 
-- **AniPrO-SFD-Bench**: statistical feature discrimination based on score distributions.
-- **AniPrO-MFR-Bench**: multimodal fusion reasoning with an LLM-as-a-Judge.
+- **AniPrO-SFD-Bench:** statistical feature discrimination based on score distributions.
+- **AniPrO-MFR-Bench:** multimodal fusion reasoning with an LLM-as-a-Judge.
 
 <p align="center">
-  <img src="assets/framework.png" width="100%" alt="AniPrO framework overview">
+  <img src="assets/framework.png" width="100%" alt="Overview of the AniPrO provenance detection framework">
 </p>
+
+## Dataset Access
+
+The AniPrO dataset is available on Hugging Face:
+
+- [YAN-LIU05/AniPro](https://huggingface.co/datasets/YAN-LIU05/AniPro)
 
 ## Highlights
 
-- **Anime-specific provenance analysis**: AniPrO focuses on visual conventions that are often overlooked by detectors designed for natural photographs.
-- **Balanced diagnostic benchmark**: 15,000 images with 5,000 samples each from `Real`, `Inpainting`, and `Text2Image`.
-- **Five-dimensional semantic annotation**: lighting, details, structures, line quality, and drawing logic are analyzed separately.
-- **Interpretable statistical fingerprints**: the weakest score, variance, skewness, and macro-micro gap expose systematic generation biases.
-- **Multimodal reasoning benchmark**: structured descriptions improve the detection of subtle local inpainting artifacts.
-- **Extensive evaluation**: experiments cover multiple VLMs, supervised CNN and ViT baselines, ablations, and a human-rater study.
+- **Anime-specific provenance analysis:** AniPrO focuses on visual conventions that are often overlooked by detectors designed for natural photographs.
+- **Balanced three-class diagnostic benchmark:** 15,000 images with 5,000 samples each from `Real`, `Inpainting`, and `Text2Image`.
+- **Five-dimensional semantic annotation:** lighting, details, spatial structure, line quality, and drawing logic are analyzed separately.
+- **Interpretable statistical fingerprints:** the minimum score, variance, skewness, and macro-micro gap expose systematic generation biases.
+- **Multimodal reasoning benchmark:** structured descriptions improve the detection of subtle local inpainting artifacts.
+- **Multi-perspective evaluation:** experiments cover multiple VLMs, supervised CNN and ViT baselines, ablations, and a human-rater study.
 
 ## Task Definition
 
@@ -56,13 +52,13 @@ AniPrO studies three fine-grained provenance categories:
 | `Inpainting` | Human-drawn images with local regions edited by generative models. |
 | `Text2Image` | Anime-style images generated from text prompts. |
 
-For the main provenance evaluation, `Inpainting` and `Text2Image` are treated as `AI`, resulting in a binary `Real vs. AI` task. We still report the two AI categories separately because local inpainting is substantially harder to detect than full text-to-image generation.
+For the main provenance evaluation, `Inpainting` and `Text2Image` are grouped as `AI`, resulting in a binary `Real vs. AI` task. We still report the two AI categories separately because local inpainting is generally harder to detect than full text-to-image generation.
 
 ## AniPrO Dataset
 
-AniPrO is constructed from AnimeDL-2M. We manually curated 5,000 high-quality human-drawn illustrations with complete compositions, clear subjects, and representative anime characteristics. For each selected Real image, we retained the corresponding AI-edited and AI-generated results to form a 35,000-image candidate pool.
+AniPrO is constructed from AnimeDL-2M. We manually curated 5,000 human-drawn illustrations with complete compositions, clear subjects, and representative anime styles. For each selected Real image, we retained the corresponding AI-edited and AI-generated results, forming a candidate pool of 35,000 images.
 
-To control annotation cost while preserving balanced comparisons, AniPrO retains all Real images and randomly samples 5,000 images from each AI category.
+To control annotation costs while preserving balanced comparisons across categories, AniPrO retains all Real images and randomly samples 5,000 images from each AI category.
 
 | Category | Candidate Pool | AniPrO Subset |
 | --- | ---: | ---: |
@@ -71,7 +67,7 @@ To control annotation cost while preserving balanced comparisons, AniPrO retains
 | Text2Image | 15,000 | 5,000 |
 | **Total** | **35,000** | **15,000** |
 
-The AI samples are generated by FLUX.1, Stable Diffusion, and Stable Diffusion XL. AniPrO is designed as a balanced **diagnostic benchmark**, not as a large-scale training corpus.
+The AI images are generated with FLUX.1, Stable Diffusion, and Stable Diffusion XL. AniPrO is designed as a balanced three-class **diagnostic benchmark**, not as a large-scale training corpus.
 
 <p align="center">
   <img src="assets/samples.png" width="100%" alt="Representative Real, Inpainting, and Text2Image samples">
@@ -79,65 +75,70 @@ The AI samples are generated by FLUX.1, Stable Diffusion, and Stable Diffusion X
 
 ### Size Standardization
 
-Original Real images show substantial variation in resolution and file size. To reduce the risk of learning category-specific size cues, we rescale Real images by setting the longer side to the median length while preserving the original aspect ratio.
+Original Real images vary substantially in resolution and file size. To reduce the risk of models learning category-specific size cues, the longer side of each Real image is resized to the median length while preserving its original aspect ratio.
 
 <p align="center">
-  <img src="assets/file_size_before_after.svg" width="92%" alt="Image file size distributions before and after standardization">
+  <img src="assets/file_size_before_after.svg" width="92%" alt="Image file-size distributions before and after standardization">
 </p>
-
-## License
-
-This project is released under the MIT License. See [LICENSE](LICENSE) for details.
 
 ## Five-Dimensional Semantic Annotation
 
-AniPrO uses vision-language models to produce structured descriptions and naturalness scores along five dimensions. The annotation prompts explicitly prohibit direct source prediction and ask the model to report only observable visual evidence.
+AniPrO uses vision-language models to generate structured descriptions and naturalness scores along five dimensions. The annotation prompt explicitly prohibits direct source prediction and asks the model to report only visual phenomena that are directly observable within the current dimension.
 
 | Dimension | What It Examines |
 | --- | --- |
-| **Lighting and Textures** | Brightness hierarchy, ambient light, shadows, highlights, material textures, and surface quality. |
+| **Lighting and Material Textures** | Brightness hierarchy, ambient light, shadows, highlights, material textures, and surface quality. |
 | **Fine Details** | Local coherence, repeated structures such as fingers and patterns, edge transitions, and small visual elements. |
-| **3D Structures and Spatial Relationships** | Body-part connections, object relationships, occlusions, perspective, and depth consistency. |
+| **3D Structures and Spatial Relationships** | Part connections, object relationships, occlusions, perspective, and depth consistency. |
 | **Contour and Line Quality** | Outline continuity, edge stability, line adhesion, abrupt breaks, and thickness variation. |
-| **Drawing Logic and Manual Control** | Visual hierarchy, detail selection, deliberate simplification, and consistency of completion levels. |
+| **Drawing Logic and Manual Control** | Visual hierarchy, detail selection, deliberate simplification, and consistency of completion levels across regions. |
 
 Each annotation follows a unified JSON format:
 
 ```json
 {
-  "description": "A concise observation of directly visible phenomena.",
+  "description": "A concise description of visual phenomena directly observable within the current dimension.",
   "score": 8.5
 }
 ```
 
-The score ranges from `0.0` to `10.0`. A higher value indicates stronger visual coherence within the corresponding dimension. It is **not** a direct source prediction.
+Scores range from `0.0` to `10.0`. A higher score indicates stronger visual coherence within the corresponding dimension. The score is **not** a direct prediction of image provenance.
 
 ## AniPrO-SFD-Bench
 
-AniPrO-SFD-Bench evaluates whether AI traces can be captured through statistical patterns in the five-dimensional naturalness scores.
+AniPrO-SFD-Bench evaluates whether statistical patterns in the five-dimensional naturalness scores can capture AI traces.
 
-For each image, we first collect the score vector:
+For each image, we first obtain a five-dimensional score vector:
 
 ```text
-s = [lighting, details, structures, lines, manual_control]
+s = [lighting, details, spatial_structure, lines, manual_control]
 ```
 
 We then construct four interpretable statistical fingerprints:
 
 | Feature | Definition | Intuition |
 | --- | --- | --- |
-| `F_min` | Minimum score across dimensions | The weakest visual dimension, or the bucket effect. |
-| `F_var` | Variance of the five scores | The degree of imbalance among semantic dimensions. |
+| `F_min` | Minimum score across the five dimensions | The image's weakest visual dimension, or the bucket effect. |
+| `F_var` | Variance of the five scores | The degree of imbalance across semantic dimensions. |
 | `F_skew` | Skewness of the score distribution | Whether a small number of dimensions receive unusually low scores. |
-| `F_gap` | `lighting - details` | The gap between global visual plausibility and local detail coherence. |
+| `F_gap` | `lighting score - detail score` | The gap between global visual plausibility and local detail coherence. |
 
 <p align="center">
-  <img src="assets/statistical_features.svg" width="100%" alt="Statistical feature distributions for anime provenance detection">
+  <img src="assets/statistical_features.svg" width="100%" alt="Statistical feature distributions for anime image provenance detection">
 </p>
+
+## Repository Structure
+
+- [`llm_annotation_generator/description_generation`](./llm_annotation_generator/description_generation/README.md): generate five-dimensional descriptions and naturalness scores.
+- [`llm_evaluation`](./llm_evaluation/README.md): evaluate three-way image provenance with vision-language models.
+- [`assets`](./assets): figures and visual assets used by the project documentation.
+- [`README-ch.md`](./README-ch.md): Chinese documentation.
+
+Each code module contains its own setup, configuration, input, and output instructions.
 
 ## Citation
 
-If you find AniPrO useful, please cite:
+If you use AniPrO or find this work helpful, please cite:
 
 ```bibtex
 @inproceedings{liu2026anipro,
@@ -147,6 +148,10 @@ If you find AniPrO useful, please cite:
   year      = {2026}
 }
 ```
+
+## License
+
+This repository is released under the [MIT License](./LICENSE).
 
 ## Acknowledgements
 

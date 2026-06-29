@@ -1,0 +1,4 @@
+Pillow
+google-genai
+openai
+python-dotenv

@@ -1,20 +1,18 @@
 # AniPrO：基于多维语义推理的可解释二次元图像来源检测
 
-<p align="center">
-  <strong>用于区分人类绘制、AI 局部修补与文生图二次元图像的诊断型基准和可解释推理框架。</strong>
-</p>
+<div align="center">
 
-<p align="center">
-  Yan Liu · Baoxiang Huang · Zi'an Wang · Wenbo Xie
-</p>
+[![论文](https://img.shields.io/badge/Paper-PDF-red.svg)](#引用)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-blue.svg)](https://huggingface.co/datasets/YAN-LIU05/AniPro)
+[![许可证](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-<p align="center">
-  同济大学
-</p>
+<p><strong>用于区分人类绘制、AI 局部修补与文生图二次元图像的诊断型基准和可解释推理框架。</strong></p>
+<p><strong>CGI 2026</strong></p>
+<p>Yan Liu, Baoxiang Huang, Zi'an Wang, Wenbo Xie</p>
+<p>同济大学</p>
+<p><a href="README.md">English</a> | 简体中文</p>
 
-<p align="center">
-  <a href="README.md">English</a> | 简体中文
-</p>
+</div>
 
 ## 项目概览
 
@@ -28,6 +26,12 @@
 <p align="center">
   <img src="assets/framework.png" width="100%" alt="AniPrO 方法框架">
 </p>
+
+## 数据集访问
+
+AniPrO 数据集已发布在 Hugging Face：
+
+- [YAN-LIU05/AniPro](https://huggingface.co/datasets/YAN-LIU05/AniPro)
 
 ## 核心特点
 
@@ -123,6 +127,15 @@ s = [光影, 细节, 空间结构, 线条, 人工控制感]
   <img src="assets/statistical_features.svg" width="100%" alt="二次元图像来源检测的统计特征分布">
 </p>
 
+## 仓库结构
+
+- [`llm_annotation_generator/description_generation`](./llm_annotation_generator/description_generation/README.md)：生成五维描述和自然度评分。
+- [`llm_evaluation`](./llm_evaluation/README.md)：使用视觉语言模型评估三分类图像来源。
+- [`assets`](./assets)：项目文档使用的图表和视觉资源。
+- [`README.md`](./README.md)：英文文档。
+
+各代码模块均包含独立的环境配置、参数设置、输入和输出说明。
+
 ## 引用
 
 如果 AniPrO 对你的研究有帮助，请引用：
@@ -136,7 +149,10 @@ s = [光影, 细节, 空间结构, 线条, 人工控制感]
 }
 ```
 
+## 许可证
+
+本仓库基于 [MIT License](./LICENSE) 发布。
+
 ## 致谢
 
 AniPrO 基于 AnimeDL-2M 构建。感谢相关公开数据集、生成模型和多模态模型的作者与维护者，他们的工作为本 benchmark 提供了重要基础。
-
