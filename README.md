@@ -104,6 +104,12 @@ Each annotation follows a unified JSON format:
 
 Scores range from `0.0` to `10.0`. A higher score indicates stronger visual coherence within the corresponding dimension. The score is **not** a direct prediction of image provenance.
 
+### Note on Evaluation Protocol
+
+Across all experiments, API safety filtering rates may vary depending on the models, input modalities, and semantic configurations. As a result, although the original benchmark is balanced across the three provenance categories, API safety filtering may introduce class imbalance in the effective evaluation subsets, with sample distributions varying across experimental settings.
+
+Samples resulting in safety-related refusals or empty responses are excluded from the quantitative evaluation. Category-wise recognition rates are calculated using their respective valid sample counts, whereas Overall Accuracy is computed over all valid samples within each experimental setting.
+
 ## AniPrO-SFD-Bench
 
 AniPrO-SFD-Bench evaluates whether statistical patterns in the five-dimensional naturalness scores can capture AI traces.
