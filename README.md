@@ -106,7 +106,9 @@ Scores range from `0.0` to `10.0`. A higher score indicates stronger visual cohe
 
 ### Note on Evaluation Protocol
 
-Across all experiments, API safety filtering rates may vary depending on the models, input modalities, and semantic configurations. As a result, although the original benchmark is balanced across the three provenance categories, API safety filtering may introduce class imbalance in the effective evaluation subsets, with sample distributions varying across experimental settings.
+API safety filtering rates may vary across models, input modalities, and semantic configurations. The exclusion rate of less than 5% reported in the paper refers to the main benchmark experiments, while higher exclusion rates may occur in certain ablation settings.
+
+Although the original AniPrO benchmark is balanced across the three provenance categories, API safety filtering may introduce class imbalance in the effective evaluation subsets.
 
 Samples resulting in safety-related refusals or empty responses are excluded from the quantitative evaluation. Category-wise recognition rates are calculated using their respective valid sample counts, whereas Overall Accuracy is computed over all valid samples within each experimental setting.
 
