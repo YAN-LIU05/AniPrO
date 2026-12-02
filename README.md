@@ -106,11 +106,11 @@ Scores range from `0.0` to `10.0`. A higher score indicates stronger visual cohe
 
 ### Note on Evaluation Protocol
 
-API safety filtering rates may vary across models, input modalities, and semantic configurations. The exclusion rate of less than 5% reported in the paper refers to the main benchmark experiments, while higher exclusion rates may occur in certain ablation settings.
+The exclusion rate of less than 5% reported in the paper refers to the main benchmark experiments. Across experimental settings, the rates of invalid responses may vary depending on the models, input modalities, and semantic configurations, potentially resulting in imbalanced category distributions among valid samples.
 
-Although the original AniPrO benchmark is balanced across the three provenance categories, API safety filtering may introduce class imbalance in the effective evaluation subsets.
+Responses that fail to yield valid predictions, including safety-related refusals, empty responses, and unparseable outputs, are excluded from quantitative evaluation. Category-wise recognition rates are calculated using their respective valid sample counts, whereas Overall Accuracy is computed over all valid samples within each experimental setting.
 
-Samples resulting in safety-related refusals or empty responses are excluded from the quantitative evaluation. Category-wise recognition rates are calculated using their respective valid sample counts, whereas Overall Accuracy is computed over all valid samples within each experimental setting.
+Differences in effective evaluation subsets may introduce potential selection bias and should be taken into consideration when comparing results across experimental settings. The reported metrics characterize classification performance conditional on obtaining valid predictions.
 
 ## AniPrO-SFD-Bench
 
